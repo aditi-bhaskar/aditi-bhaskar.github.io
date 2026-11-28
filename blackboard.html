@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: black;
+        }
+        canvas {
+            display: block;
+            background: black;
+        }
+        .palette {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .swatch {
+            width: 28px;
+            height: 28px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0;
+        }
+        .swatch.eraser { border-radius: 4px; }
+        .swatch.selected { border-color: #FFE9A8; box-shadow: 0 0 6px #FFE9A8; }
+    </style>
+</head>
+<body>
+
+<canvas id="myCanvas"></canvas>
+
+<div class="palette">
+    <button class="swatch selected" style="background:#FFFFFF" data-color="#FFFFFF" title="white chalk"></button>
+    <button class="swatch" style="background:#C7A8E4" data-color="#C7A8E4" title="light purple chalk"></button>
+    <button class="swatch" style="background:#6E4A9E" data-color="#6E4A9E" title="dark purple chalk"></button>
+    <button class="swatch eraser" style="background:#89B89E" data-eraser="1" title="eraser"></button>
+</div>
+
+<script>
+    const c = document.getElementById("myCanvas");
+    const ctx = c.getContext("2d");
+
+    function resizeCanvas() {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas(); // Initial resize
+
+    c.addEventListener("mousedown", setLastCoords);
+    c.addEventListener("mousemove", freeForm);
+
+    function setLastCoords(e) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+    }
+
+    function freeForm(e) {
+        if (e.buttons !== 1) return;
+        penTool(e);
+    }
+
+    const CHALK_WIDTH = 5;
+    let color = '#FFFFFF';
+    let erasing = false;
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.swatch').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            erasing = !!btn.dataset.eraser;
+            if (!erasing) color = btn.dataset.color;
+        });
+    });
+
+    const ERASER_WIDTH = 70;  // solid part of the eraser
+    const ERASER_HAZE = 30;   // speckled, partly-erased band on each side
+
+    function penTool(e) {
+        ctx.beginPath();
+        ctx.lineCap = 'round';
+        ctx.lineWidth = erasing ? ERASER_WIDTH : CHALK_WIDTH;
+        ctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(e.clientX, e.clientY);
+        ctx.strokeStyle = color;
+        ctx.stroke();
+        ctx.closePath();
+
+        if (erasing) eraserHaze(e.clientX, e.clientY);
+        ctx.globalCompositeOperation = 'source-over';
+
+        lastX = e.clientX;
+        lastY = e.clientY;
+    }
+
+    /* random little flecks of erasing just outside the solid eraser edge */
+    function eraserHaze(x, y) {
+        const inner = ERASER_WIDTH / 2;
+        for (let i = 0; i < 40; i++) {
+            const angle = Math.random() * 2 * Math.PI;
+            const dist = inner + Math.random() * ERASER_HAZE;
+            ctx.globalAlpha = 0.2 + Math.random() * 0.5;
+            ctx.beginPath();
+            ctx.arc(x + Math.cos(angle) * dist, y + Math.sin(angle) * dist, 1 + Math.random() * 2.5, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    let lastX = 0, lastY = 0;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi's Fav Online Games</title>
+<link rel="icon" type="image/x-icon" href="/images/a_pfp.jpg">
+<link rel="stylesheet" type="text/css" href="../style.css" media="all">
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+</script>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()" title="toggle light/dark">&#127769;</button>
+<nav>
+<a href="../index.html">Back to Home</a>
+</nav>
+
+<h1>Online Games</h1>
+<p>Games to play with friends and family! Click or hover a title to read more.</p>
+
+<div class="card-grid">
+
+  <div class="card card-1" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>Codenames</span></div>
+    <div class="card-detail">
+      <p>4–8 players. Two teams race to find their agents on a grid of words, guided by one-word clues from their spymaster.</p>
+    </div>
+  </div>
+
+  <div class="card card-2" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>Wavelength</span></div>
+    <div class="card-detail">
+      <p>2+ players. One player gives a clue to hint at a hidden spot on a spectrum between two opposites, and everyone else guesses where it lands. Extra fun if hints are related to your players themselves :)</p>
+    </div>
+  </div>
+
+  <div class="card card-3" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>Among Us</span></div>
+    <div class="card-detail">
+      <p>6–15 players. Crewmates complete tasks while hidden impostors sabotage; discuss and vote out who you suspect.</p>
+    </div>
+  </div>
+
+  <div class="card card-4" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>OpenGuessr</span></div>
+    <div class="card-detail">
+      <p>2+ players. You're dropped somewhere in the world and have to guess where you are on the map. Closest guess wins! My preferred settings are 5-rounds, 30s each. Keeps even the pros on their toes :P</p>
+    </div>
+  </div>
+
+  <div class="card card-5" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>Krillion Puffer Party</span></div>
+    <div class="card-detail">
+      <p>2+ players. A trivia game where you pass the puffer (hot potato) to name items in a category. Can also play daily krillion (7 questions, 30s each) and compare scores with friends.</p>
+    </div>
+  </div>
+
+  <div class="card card-6" onclick="this.classList.toggle('open')">
+    <div class="card-title"><span>Escape Rooms</span></div>
+    <div class="card-detail">
+      <p>2+ players. Work together to solve puzzles and escape a virtual room. There are lots of good ones online.</p>
+    </div>
+  </div>
+
+</div>
+
+<p>🌸More games coming :)🌸</p>
+
+<script>
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  }
+</script>
+</body>
+</html>
